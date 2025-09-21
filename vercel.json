@@ -1,0 +1,12 @@
+{
+  "functions": {
+    "src/app/api/**/*.ts": {
+      "maxDuration": 30
+    }
+  },
+  "env": {
+    "PERPLEXITY_API_KEY": "@perplexity_api_key",
+    "ARBITRUM_RPC_URL": "@arbitrum_rpc_url",
+    "ARBITRUM_SEPOLIA_RPC_URL": "@arbitrum_sepolia_rpc_url"
+  }
+}

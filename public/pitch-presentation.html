@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HedgeAgent - Hackathon Pitch</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            overflow: hidden;
+        }
+
+        .presentation-container {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .slide {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+            max-width: 900px;
+            animation: slideIn 0.5s ease-in-out;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #4ecdc4;
+        }
+
+        h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #ff6b6b;
+        }
+
+        p, li {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .emoji {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .flow-steps {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .flow-step {
+            text-align: center;
+            margin: 1rem;
+            position: relative;
+        }
+
+        .flow-step::after {
+            content: '→';
+            position: absolute;
+            right: -2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2rem;
+            color: #4ecdc4;
+        }
+
+        .flow-step:last-child::after {
+            display: none;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 1rem;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 1rem;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            padding: 0.8rem 1.5rem;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 25px;
+            color: white;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .slide-counter {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .tech-stack {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .tech-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .roadmap {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .roadmap-phase {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .phase-title {
+            font-size: 1.5rem;
+            color: #4ecdc4;
+            margin-bottom: 1rem;
+        }
+
+        .advantages-list {
+            text-align: left;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .advantages-list li {
+            margin-bottom: 0.8rem;
+            padding-left: 1rem;
+            position: relative;
+        }
+
+        .advantages-list li::before {
+            content: '✅';
+            position: absolute;
+            left: -1rem;
+        }
+
+        .demo-button {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .demo-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            h2 { font-size: 1.8rem; }
+            h3 { font-size: 1.5rem; }
+            .flow-steps { flex-direction: column; }
+            .flow-step::after { display: none; }
+            .tech-stack { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- Slide 1: Title -->
+        <div class="slide active">
+            <div class="emoji">🚀</div>
+            <h1>HedgeAgent</h1>
+            <h2>One-Click On-Chain Hedging</h2>
+            <p>AI-powered cryptocurrency hedging assistant that enables one-click risk management for any crypto portfolio</p>
+            <div class="tech-stack">
+                <div class="tech-item">🤖 AI-Powered</div>
+                <div class="tech-item">⚡ One-Click</div>
+                <div class="tech-item">🔗 Arbitrum</div>
+                <div class="tech-item">💬 Natural Language</div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Problem -->
+        <div class="slide">
+            <div class="emoji">😰</div>
+            <h2>The Problem</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>Market Volatility</h3>
+                    <p>Crypto markets are highly volatile, causing significant losses</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Complex Hedging</h3>
+                    <p>Traditional hedging requires technical knowledge and multiple steps</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Manual Process</h3>
+                    <p>Users must manually monitor positions and execute hedges</p>
+                </div>
+                <div class="feature-card">
+                    <h3>High Barriers</h3>
+                    <p>Existing solutions are complex and require DeFi expertise</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Solution -->
+        <div class="slide">
+            <div class="emoji">💡</div>
+            <h2>Our Solution</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>AI-Powered Assistant</h3>
+                    <p>Natural language interface: "Hedge my ETH with 50%"</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Multi-Token Support</h3>
+                    <p>Hedge any crypto asset (ETH, BTC, AVAX, SOL, etc.)</p>
+                </div>
+                <div class="feature-card">
+                    <h3>One-Click Execution</h3>
+                    <p>Automated trade execution on-chain</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Real-Time Monitoring</h3>
+                    <p>Continuous portfolio risk assessment</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Why Arbitrum -->
+        <div class="slide">
+            <div class="emoji">🏗️</div>
+            <h2>Why Arbitrum?</h2>
+            <div class="advantages-list">
+                <li><strong>Low Fees:</strong> 90% cheaper than Ethereum mainnet</li>
+                <li><strong>Fast Finality:</strong> Quick transaction confirmation</li>
+                <li><strong>Rich Ecosystem:</strong> Deep liquidity for perpetual contracts</li>
+                <li><strong>GMX v2:</strong> Largest decentralized perpetual exchange</li>
+                <li><strong>Gains Network:</strong> Alternative liquidity for better routing</li>
+                <li><strong>Chainlink Feeds:</strong> Reliable price data for risk assessment</li>
+            </div>
+        </div>
+
+        <!-- Slide 5: How It Works -->
+        <div class="slide">
+            <div class="emoji">🔄</div>
+            <h2>How It Works</h2>
+            <div class="flow-steps">
+                <div class="flow-step">
+                    <div class="step-number">1</div>
+                    <h3>Connect Wallet</h3>
+                    <p>MetaMask integration with portfolio view</p>
+                </div>
+                <div class="flow-step">
+                    <div class="step-number">2</div>
+                    <h3>Natural Commands</h3>
+                    <p>"Hedge my ETH with 50%"</p>
+                </div>
+                <div class="flow-step">
+                    <div class="step-number">3</div>
+                    <h3>Auto Execution</h3>
+                    <p>Route optimization + MetaMask signing</p>
+                </div>
+                <div class="flow-step">
+                    <div class="step-number">4</div>
+                    <h3>Monitor & Manage</h3>
+                    <p>Real-time updates & easy closure</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Technical Architecture -->
+        <div class="slide">
+            <div class="emoji">🛠️</div>
+            <h2>Technical Architecture</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>Frontend (Next.js)</h3>
+                    <p>React components, Wagmi integration, real-time updates, ChatGPT-like interface</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Backend (MCP Server)</h3>
+                    <p>Model Context Protocol, Perplexity AI, live blockchain data, trade execution</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Smart Contracts</h3>
+                    <p>GMX v2, Gains Network, MetaMask Delegation, Biconomy gasless transactions</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Current Features -->
+        <div class="slide">
+            <div class="emoji">✅</div>
+            <h2>Current Features</h2>
+            <div class="advantages-list">
+                <li><strong>Multi-Token Support:</strong> ETH, BTC, AVAX, SOL, MATIC, ARB, UNI, AAVE, LINK</li>
+                <li><strong>Real-Time Balances:</strong> Live portfolio tracking</li>
+                <li><strong>Price Feeds:</strong> Current market prices</li>
+                <li><strong>Hedge Execution:</strong> One-click position opening</li>
+                <li><strong>Position Management:</strong> Track and close positions</li>
+                <li><strong>Wallet Integration:</strong> MetaMask connectivity</li>
+                <li><strong>AI Integration:</strong> Perplexity AI responses</li>
+            </div>
+        </div>
+
+        <!-- Slide 8: Roadmap -->
+        <div class="slide">
+            <div class="emoji">📈</div>
+            <h2>Future Roadmap</h2>
+            <div class="roadmap">
+                <div class="roadmap-phase">
+                    <div class="phase-title">Phase 1: MVP</div>
+                    <p>✅ Basic hedging functionality<br>
+                    ✅ Multi-token support<br>
+                    ✅ Wallet integration<br>
+                    ✅ AI-powered interface</p>
+                </div>
+                <div class="roadmap-phase">
+                    <div class="phase-title">Phase 2: Enhanced</div>
+                    <p>🔄 Permissionless trading<br>
+                    🔄 Gasless transactions<br>
+                    🔄 Advanced risk analytics<br>
+                    🔄 Mobile app</p>
+                </div>
+                <div class="roadmap-phase">
+                    <div class="phase-title">Phase 3: Advanced</div>
+                    <p>📋 Cross-chain support<br>
+                    📋 Institutional features<br>
+                    📋 Advanced strategies<br>
+                    📋 API for developers</p>
+                </div>
+                <div class="roadmap-phase">
+                    <div class="phase-title">Phase 4: Ecosystem</div>
+                    <p>📋 White-label solutions<br>
+                    📋 Partner integrations<br>
+                    📋 Community features<br>
+                    📋 Governance token</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Competitive Advantages -->
+        <div class="slide">
+            <div class="emoji">🏆</div>
+            <h2>Competitive Advantages</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>vs Traditional DeFi</h3>
+                    <p>Simpler UX, AI-powered, one-click, multi-protocol</p>
+                </div>
+                <div class="feature-card">
+                    <h3>vs Centralized Exchanges</h3>
+                    <p>Non-custodial, transparent, decentralized, permissionless</p>
+                </div>
+                <div class="feature-card">
+                    <h3>vs Existing Tools</h3>
+                    <p>AI integration, multi-token, real-time, gasless</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Demo & Contact -->
+        <div class="slide">
+            <div class="emoji">🎯</div>
+            <h2>Live Demo & Contact</h2>
+            <p>Experience one-click hedging with AI-powered risk management</p>
+            <div style="margin: 2rem 0;">
+                <a href="http://localhost:3000" class="demo-button">🚀 Try HedgeAgent</a>
+                <a href="https://github.com/your-repo" class="demo-button">📚 View Code</a>
+            </div>
+            <div class="tech-stack">
+                <div class="tech-item">📧 Contact: your@email.com</div>
+                <div class="tech-item">🐦 Twitter: @yourhandle</div>
+                <div class="tech-item">💼 LinkedIn: Your Profile</div>
+            </div>
+            <p style="margin-top: 2rem; font-size: 1.5rem; color: #4ecdc4;">
+                <strong>Ready to revolutionize crypto hedging with AI?</strong>
+            </p>
+        </div>
+    </div>
+
+    <div class="slide-counter">
+        <span id="current-slide">1</span> / <span id="total-slides">10</span>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-btn" onclick="previousSlide()">← Previous</button>
+        <button class="nav-btn" onclick="nextSlide()">Next →</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        
+        document.getElementById('total-slides').textContent = totalSlides;
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            document.getElementById('current-slide').textContent = currentSlide + 1;
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        function previousSlide() {
+            showSlide(currentSlide - 1);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                previousSlide();
+            }
+        });
+
+        // Auto-advance slides (optional)
+        // setInterval(nextSlide, 10000); // 10 seconds per slide
+    </script>
+</body>
+</html>

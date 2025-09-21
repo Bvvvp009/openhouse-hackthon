@@ -9,7 +9,7 @@
 !.yarn/plugins
 !.yarn/releases
 !.yarn/versions
-
+HACKATHON_PITCH.md
 # testing
 /coverage
 
